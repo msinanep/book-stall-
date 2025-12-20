@@ -4,36 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Islamic Book Store - Authentic Knowledge for the Modern Soul.">
-    <title>Islamic Book Store | Futuristic Knowledge</title>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700&display=swap"
-        rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+    <meta name="description"
+        content="Order authentic Islamic books online from Izhar Publication, the trusted Islamic book store in India. Buy Quran, Hadith, and Seerah with easy WhatsApp ordering.">
+    <title>Izhar Publication | Buy Authentic Islamic Books Online in India</title>
     <style>
-        /* Variables & Theme */
+        /* 
+         * Izhar Publication - Professional Static Design
+         * Color Palette:
+         * Dark Green: #0F4C3A
+         * White: #FFFFFF
+         * Light Grey: #F5F5F5
+         * Soft Gold: #C5A059
+         */
+
         :root {
-            --primary-dark: #002219;
-            /* Deep Jungle Green */
-            --primary-light: #004d40;
-            --accent-gold: #D4AF37;
-            /* Metallic Gold */
-            --accent-glow: #F4E798;
-            --text-main: #FFFFFF;
-            --text-muted: #B0BEC5;
-            --glass-bg: rgba(255, 255, 255, 0.05);
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            --primary: #0F4C3A;
+            --secondary: #FFFFFF;
+            --bg-color: #F5F5F5;
+            --highlight: #C5A059;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
 
-        /* Base Styles */
+        /* Reset & Base */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -41,27 +35,13 @@
         }
 
         body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--primary-dark);
-            color: var(--text-main);
-            overflow-x: hidden;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
             min-height: 100vh;
-            background-image:
-                radial-gradient(circle at 50% 0%, #004d40 0%, transparent 70%),
-                radial-gradient(circle at 100% 100%, #003323 0%, transparent 50%);
-            /* Abstract Islamic Pattern Overlay */
-            background-image:
-                linear-gradient(rgba(0, 34, 25, 0.95), rgba(0, 34, 25, 0.95)),
-                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-        }
-
-        h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        h6 {
-            font-family: 'Amiri', serif;
         }
 
         a {
@@ -69,285 +49,283 @@
             color: inherit;
         }
 
-        /* Utilities */
+        ul {
+            list-style: none;
+        }
+
+        /* Container */
         .container {
-            max-width: 1400px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
         }
 
-        /* Glassmorphism Classes */
-        .glass-panel {
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            box-shadow: var(--glass-shadow);
-        }
-
         /* Header */
         header {
-            padding: 30px 0;
-            text-align: center;
-            position: relative;
-            margin-bottom: 60px;
+            background-color: var(--secondary);
+            box-shadow: var(--shadow);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        header::after {
-            content: '';
-            position: absolute;
-            bottom: -20px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 150px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        .header-arabic {
-            font-family: 'Amiri', serif;
-            color: var(--accent-gold);
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            display: block;
-            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        .logo-container {
+            display: flex;
+            flex-direction: column;
         }
 
-        h1 {
-            font-size: 4rem;
-            background: linear-gradient(to right, #fff, #D4AF37, #fff);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
-            letter-spacing: 2px;
-        }
-
-        header p {
-            color: var(--text-muted);
-            font-size: 1.2rem;
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-transform: uppercase;
             letter-spacing: 1px;
         }
 
-        /* Grid */
-        .book-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 40px;
-            /* Increased gap for cleaner look */
-            padding-bottom: 80px;
+        .tagline-small {
+            font-size: 0.85rem;
+            color: var(--highlight);
+            font-weight: 600;
+            margin-top: -2px;
         }
 
-        /* Card */
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: color 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--highlight);
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--primary);
+            color: var(--secondary);
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #e0e0e0;
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: var(--highlight);
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Why Choose Us */
+        .features {
+            padding: 40px 0;
+            background-color: var(--secondary);
+            margin-bottom: 60px;
+            box-shadow: var(--shadow);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .feature-item h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .feature-item p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* Grid */
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            padding-bottom: 60px;
+        }
+
+        /* Book Card */
         .book-card {
-            transition: all 0.4s ease;
+            background-color: var(--secondary);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
             display: flex;
             flex-direction: column;
-            overflow: hidden;
-            position: relative;
+            transition: transform 0.2s;
+            height: 100%;
         }
 
         .book-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            border-color: rgba(212, 175, 55, 0.3);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            transform: translateY(-5px);
         }
 
-        .book-card:hover::before {
-            opacity: 1;
-        }
-
-        /* Glow effect border */
-        .book-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            border-radius: 16px;
-            padding: 2px;
-            background: linear-gradient(45deg, transparent, var(--accent-gold), transparent);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-
-        .image-container {
+        .card-image {
             width: 100%;
-            height: 380px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .book-image {
-            width: 100%;
-            height: 100%;
+            height: 350px;
+            background-color: #eee;
             object-fit: cover;
-            transition: transform 0.6s ease;
+            border-bottom: 1px solid #f0f0f0;
         }
 
-        .book-card:hover .book-image {
-            transform: scale(1.1);
-        }
-
-        /* Image Overlay Gradient */
-        .image-container::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 40%;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
-        }
-
-        .book-details {
+        .card-body {
             padding: 25px;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
-            justify-content: space-between;
+            text-align: center;
         }
 
         .book-title {
-            font-size: 1.4rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--primary);
             margin-bottom: 10px;
-            color: var(--accent-gold);
-            line-height: 1.3;
+        }
+
+        .book-desc {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            flex-grow: 1;
         }
 
         .book-price {
-            font-size: 1.5rem;
-            font-weight: 300;
-            color: var(--text-main);
+            font-size: 1.4rem;
+            color: var(--text-dark);
             margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            font-weight: bold;
         }
 
-        .book-price span {
-            font-size: 1rem;
-            color: var(--text-muted);
-            text-decoration: line-through;
-            opacity: 0.6;
-        }
-
-        /* Button */
         .whatsapp-btn {
-            background: linear-gradient(45deg, #11998e, #38ef7d);
-            /* Modern Green Gradient */
-            color: #fff;
-            padding: 12px;
-            border-radius: 50px;
-            text-align: center;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(56, 239, 125, 0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
+            margin-top: auto;
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            width: 100%;
+            border: 1px solid #1ebc57;
+            transition: background-color 0.3s;
         }
 
         .whatsapp-btn:hover {
-            box-shadow: 0 6px 20px rgba(56, 239, 125, 0.5);
-            transform: translateY(-2px);
+            background-color: #1ebc57;
         }
 
-        .whatsapp-btn i {
-            font-size: 1.2rem;
+        /* How to Order */
+        .order-guide {
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 60px 0;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .order-guide h2 {
+            border-bottom-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .step-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--highlight);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .step-text {
+            font-size: 1.1rem;
         }
 
         /* Footer */
         footer {
-            margin-top: 80px;
-            padding: 60px 0 30px;
-            background: linear-gradient(to top, #001510, transparent);
+            background-color: #0a3629;
+            /* Darker shade of primary */
+            color: var(--secondary);
+            padding: 40px 0;
             text-align: center;
-            border-top: 1px solid var(--glass-border);
+            margin-top: auto;
+            border-top: 4px solid var(--highlight);
         }
 
-        .footer-logo {
-            font-family: 'Amiri', serif;
-            font-size: 2rem;
-            color: var(--accent-gold);
-            margin-bottom: 20px;
-            display: block;
-        }
-
-        .social-links {
-            margin-bottom: 30px;
-        }
-
-        .social-links a {
-            display: inline-block;
-            width: 40px;
-            height: 40px;
-            line-height: 40px;
-            border-radius: 50%;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            margin: 0 10px;
-            transition: all 0.3s ease;
-            color: var(--text-muted);
-        }
-
-        .social-links a:hover {
-            color: var(--accent-gold);
-            border-color: var(--accent-gold);
-            transform: scale(1.1);
-        }
-
-        .copyright {
-            color: var(--text-muted);
+        .footer-text {
+            color: #ccc;
             font-size: 0.9rem;
-            opacity: 0.7;
+            margin-top: 10px;
         }
 
-        /* Responsive */
         @media (max-width: 768px) {
-            h1 {
-                font-size: 2.8rem;
+            .header-inner {
+                flex-direction: column;
+                gap: 15px;
             }
 
-            .header-arabic {
-                font-size: 1.2rem;
+            .hero h1 {
+                font-size: 2.2rem;
             }
 
-            .book-list {
-                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-                gap: 20px;
+            .logo {
+                text-align: center;
             }
 
-            .container {
-                padding: 0 15px;
-            }
-        }
-
-        /* Animation Keyframes */
-        @keyframes floating {
-            0% {
-                transform: translateY(0px);
-            }
-
-            50% {
-                transform: translateY(-10px);
-            }
-
-            100% {
-                transform: translateY(0px);
+            .tagline-small {
+                text-align: center;
             }
         }
     </style>
@@ -356,208 +334,212 @@
 <body>
 
     <header>
-        <div class="container">
-            <span class="header-arabic">﷽</span> <!-- Bismillah -->
-            <h1>Islamic Book Store</h1>
-            <p>Futuristic Wisdom · Timeless Knowledge</p>
+        <div class="container header-inner">
+            <div class="logo-container">
+                <a href="index.html" class="logo">Izhar Publication</a>
+                <span class="tagline-small">Authentic Books for Every Muslim Home</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </nav>
         </div>
     </header>
 
-    <main class="container">
-        <div class="book-list">
-            <!-- Book 1 -->
-            <div class="book-card glass-panel">
-                <div class="image-container">
-                    <img src="https://placehold.co/400x550/003323/D4AF37?text=The+Holy+Quran" alt="The Holy Quran"
-                        class="book-image">
+    <section class="hero">
+        <div class="container">
+            <h1>Excellence in Islamic Knowledge - Trusted Islamic Book Store in India</h1>
+            <p>Authentic sources, high-quality printing, and trusted service.</p>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Izhar Publication?</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>Authentic Sources</h3>
+                    <p>All our books are verified and sourced from authentic scholars and trusted publishers.</p>
                 </div>
-                <div class="book-details">
-                    <div>
-                        <h3 class="book-title">The Holy Quran</h3>
-                        <div class="book-price">₹1250 <span>₹1500</span></div>
-                    </div>
-                    <a href="https://wa.me/919544193271?text=I%20want%20The%20Holy%20Quran" target="_blank"
-                        class="whatsapp-btn">
-                        <i class="fab fa-whatsapp"></i> Buy Now
-                    </a>
+                <div class="feature-item">
+                    <h3>Premium Quality</h3>
+                    <p>We ensure high-quality paper, binding, and clear printing for a comfortable reading experience.
+                    </p>
+                </div>
+                <div class="feature-item">
+                    <h3>Trustworthy Service</h3>
+                    <p>We pride ourselves on honest dealings, transparent pricing, and reliable customer support.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Community Focus</h3>
+                    <p>A portion of our efforts goes towards spreading beneficial knowledge in the community.</p>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <h2 class="section-title">Buy Authentic Islamic Books Online</h2>
+        <div class="book-grid">
+
+            <!-- Book 1 -->
+            <article class="book-card">
+                <img src="https://placehold.co/300x350/0F4C3A/FFFFFF?text=The+Holy+Quran"
+                    alt="The Holy Quran - Buy authentic Islamic books online" class="card-image">
+                <div class="card-body">
+                    <h3 class="book-title">The Holy Quran</h3>
+                    <p class="book-desc">The complete word of Allah (SWT) in clear, legible Arabic script with
+                        translation.</p>
+                    <p class="book-price">₹1250</p>
+                    <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20The%20Holy%20Quran"
+                        target="_blank" class="whatsapp-btn">Order on WhatsApp</a>
+                </div>
+            </article>
 
             <!-- Book 2 -->
-            <div class="book-card glass-panel">
-                <div class="image-container">
-                    <img src="https://placehold.co/400x550/003323/D4AF37?text=Sahih+Al-Bukhari" alt="Sahih Al-Bukhari"
-                        class="book-image">
+            <article class="book-card">
+                <img src="https://placehold.co/300x350/0F4C3A/FFFFFF?text=Sahih+Al-Bukhari"
+                    alt="Sahih Al-Bukhari Set - Authentic Hadith books India" class="card-image">
+                <div class="card-body">
+                    <h3 class="book-title">Sahih Al-Bukhari (Set)</h3>
+                    <p class="book-desc">The most authentic collection of Hadith, preserving the Sunnah of the Prophet
+                        (SAW).</p>
+                    <p class="book-price">₹4500</p>
+                    <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20Sahih%20Al-Bukhari"
+                        target="_blank" class="whatsapp-btn">Order on WhatsApp</a>
                 </div>
-                <div class="book-details">
-                    <div>
-                        <h3 class="book-title">Sahih Al-Bukhari (Set)</h3>
-                        <div class="book-price">₹4500</div>
-                    </div>
-                    <a href="https://wa.me/919544193271?text=I%20want%20Sahih%20Al-Bukhari" target="_blank"
-                        class="whatsapp-btn">
-                        <i class="fab fa-whatsapp"></i> Buy Now
-                    </a>
-                </div>
-            </div>
+            </article>
 
             <!-- Book 3 -->
-            <div class="book-card glass-panel">
-                <div class="image-container">
-                    <img src="https://placehold.co/400x550/003323/D4AF37?text=Riyad+As-Salihin" alt="Riyad As-Salihin"
-                        class="book-image">
+            <article class="book-card">
+                <img src="https://placehold.co/300x350/0F4C3A/FFFFFF?text=Riyad+As-Salihin"
+                    alt="Riyad As-Salihin - Islamic books for daily life" class="card-image">
+                <div class="card-body">
+                    <h3 class="book-title">Riyad As-Salihin</h3>
+                    <p class="book-desc">A comprehensive guide to Islamic ethics, manners, and acts of worship for daily
+                        life.</p>
+                    <p class="book-price">₹850</p>
+                    <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20Riyad%20As-Salihin"
+                        target="_blank" class="whatsapp-btn">Order on WhatsApp</a>
                 </div>
-                <div class="book-details">
-                    <div>
-                        <h3 class="book-title">Riyad As-Salihin</h3>
-                        <div class="book-price">₹850</div>
-                    </div>
-                    <a href="https://wa.me/919544193271?text=I%20want%20Riyad%20As-Salihin" target="_blank"
-                        class="whatsapp-btn">
-                        <i class="fab fa-whatsapp"></i> Buy Now
-                    </a>
-                </div>
-            </div>
+            </article>
 
             <!-- Book 4 -->
-            <div class="book-card glass-panel">
-                <div class="image-container">
-                    <img src="https://placehold.co/400x550/003323/D4AF37?text=Fortress+of+Muslim"
-                        alt="Fortress of the Muslim" class="book-image">
+            <article class="book-card">
+                <img src="https://placehold.co/300x350/0F4C3A/FFFFFF?text=Fortress+of+Muslim"
+                    alt="Fortress of the Muslim - Daily Duas and Adhkar book" class="card-image">
+                <div class="card-body">
+                    <h3 class="book-title">Fortress of the Muslim</h3>
+                    <p class="book-desc">Essential daily Adhkar and Duas derived from the Quran and Sunnah.</p>
+                    <p class="book-price">₹150</p>
+                    <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20Fortress%20of%20the%20Muslim"
+                        target="_blank" class="whatsapp-btn">Order on WhatsApp</a>
                 </div>
-                <div class="book-details">
-                    <div>
-                        <h3 class="book-title">Fortress of the Muslim</h3>
-                        <div class="book-price">₹150</div>
-                    </div>
-                    <a href="https://wa.me/919544193271?text=I%20want%20Fortress%20of%20the%20Muslim" target="_blank"
-                        class="whatsapp-btn">
-                        <i class="fab fa-whatsapp"></i> Buy Now
-                    </a>
-                </div>
-            </div>
+            </article>
 
             <!-- Book 5 -->
-            <div class="book-card glass-panel">
-                <div class="image-container">
-                    <img src="https://placehold.co/400x550/003323/D4AF37?text=Sealed+Nectar" alt="The Sealed Nectar"
-                        class="book-image">
+            <article class="book-card">
+                <img src="https://placehold.co/300x350/0F4C3A/FFFFFF?text=The+Sealed+Nectar"
+                    alt="The Sealed Nectar - Biography of Prophet Muhammad SAW" class="card-image">
+                <div class="card-body">
+                    <h3 class="book-title">The Sealed Nectar</h3>
+                    <p class="book-desc">The award-winning biography of Prophet Muhammad (SAW), detailing his noble life
+                        and mission.</p>
+                    <p class="book-price">₹550</p>
+                    <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20The%20Sealed%20Nectar"
+                        target="_blank" class="whatsapp-btn">Order on WhatsApp</a>
                 </div>
-                <div class="book-details">
-                    <div>
-                        <h3 class="book-title">The Sealed Nectar</h3>
-                        <div class="book-price">₹550</div>
-                    </div>
-                    <a href="https://wa.me/919544193271?text=I%20want%20The%20Sealed%20Nectar" target="_blank"
-                        class="whatsapp-btn">
-                        <i class="fab fa-whatsapp"></i> Buy Now
-                    </a>
-                </div>
-            </div>
+            </article>
 
             <!-- Book 6 -->
-            <div class="book-card glass-panel">
-                <div class="image-container">
-                    <img src="https://placehold.co/400x550/003323/D4AF37?text=Stories+of+Prophets"
-                        alt="Stories of the Prophets" class="book-image">
+            <article class="book-card">
+                <img src="https://placehold.co/300x350/0F4C3A/FFFFFF?text=Stories+of+Prophets"
+                    alt="Stories of the Prophets - Islamic books for history" class="card-image">
+                <div class="card-body">
+                    <h3 class="book-title">Stories of the Prophets</h3>
+                    <p class="book-desc">Inspiring accounts of the Prophets (AS) and their struggles to spread the
+                        message of Tawheed.</p>
+                    <p class="book-price">₹480</p>
+                    <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20Stories%20of%20the%20Prophets"
+                        target="_blank" class="whatsapp-btn">Order on WhatsApp</a>
                 </div>
-                <div class="book-details">
-                    <div>
-                        <h3 class="book-title">Stories of the Prophets</h3>
-                        <div class="book-price">₹480</div>
-                    </div>
-                    <a href="https://wa.me/919544193271?text=I%20want%20Stories%20of%20the%20Prophets" target="_blank"
-                        class="whatsapp-btn">
-                        <i class="fab fa-whatsapp"></i> Buy Now
-                    </a>
-                </div>
-            </div>
+            </article>
 
             <!-- Book 7 -->
-            <div class="book-card glass-panel">
-                <div class="image-container">
-                    <img src="https://placehold.co/400x550/003323/D4AF37?text=Islamic+History"
-                        alt="Lost Islamic History" class="book-image">
+            <article class="book-card">
+                <img src="https://placehold.co/300x350/0F4C3A/FFFFFF?text=Lost+Islamic+History"
+                    alt="Lost Islamic History - Muslim civilization history book" class="card-image">
+                <div class="card-body">
+                    <h3 class="book-title">Lost Islamic History</h3>
+                    <p class="book-desc">Reclaim your heritage with this engaging narrative of Muslim civilization's
+                        contributions.</p>
+                    <p class="book-price">₹600</p>
+                    <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20Lost%20Islamic%20History"
+                        target="_blank" class="whatsapp-btn">Order on WhatsApp</a>
                 </div>
-                <div class="book-details">
-                    <div>
-                        <h3 class="book-title">Lost Islamic History</h3>
-                        <div class="book-price">₹600</div>
-                    </div>
-                    <a href="https://wa.me/919544193271?text=I%20want%20Lost%20Islamic%20History" target="_blank"
-                        class="whatsapp-btn">
-                        <i class="fab fa-whatsapp"></i> Buy Now
-                    </a>
-                </div>
-            </div>
+            </article>
 
             <!-- Book 8 -->
-            <div class="book-card glass-panel">
-                <div class="image-container">
-                    <img src="https://placehold.co/400x550/003323/D4AF37?text=Dont+Be+Sad" alt="Don't Be Sad"
-                        class="book-image">
+            <article class="book-card">
+                <img src="https://placehold.co/300x350/0F4C3A/FFFFFF?text=Dont+Be+Sad"
+                    alt="Don't Be Sad - Islamic self-help book" class="card-image">
+                <div class="card-body">
+                    <h3 class="book-title">Don't Be Sad</h3>
+                    <p class="book-desc">A timeless practical guide to overcoming anxiety and sorrow through Islamic
+                        teachings.</p>
+                    <p class="book-price">₹750</p>
+                    <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20Dont%20Be%20Sad" target="_blank"
+                        class="whatsapp-btn">Order on WhatsApp</a>
                 </div>
-                <div class="book-details">
-                    <div>
-                        <h3 class="book-title">Don't Be Sad</h3>
-                        <div class="book-price">₹750</div>
-                    </div>
-                    <a href="https://wa.me/919544193271?text=I%20want%20Dont%20Be%20Sad" target="_blank"
-                        class="whatsapp-btn">
-                        <i class="fab fa-whatsapp"></i> Buy Now
-                    </a>
-                </div>
-            </div>
+            </article>
 
             <!-- Book 9 -->
-            <div class="book-card glass-panel">
-                <div class="image-container">
-                    <img src="https://placehold.co/400x550/003323/D4AF37?text=Ideal+Muslim" alt="The Ideal Muslim"
-                        class="book-image">
+            <article class="book-card">
+                <img src="https://placehold.co/300x350/0F4C3A/FFFFFF?text=The+Ideal+Muslim"
+                    alt="The Ideal Muslim - Islamic character building book" class="card-image">
+                <div class="card-body">
+                    <h3 class="book-title">The Ideal Muslim</h3>
+                    <p class="book-desc">Defining the true character and distinct personality of a Muslim according to
+                        the Quran and Sunnah.</p>
+                    <p class="book-price">₹520</p>
+                    <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20The%20Ideal%20Muslim"
+                        target="_blank" class="whatsapp-btn">Order on WhatsApp</a>
                 </div>
-                <div class="book-details">
-                    <div>
-                        <h3 class="book-title">The Ideal Muslim</h3>
-                        <div class="book-price">₹520</div>
-                    </div>
-                    <a href="https://wa.me/919544193271?text=I%20want%20The%20Ideal%20Muslim" target="_blank"
-                        class="whatsapp-btn">
-                        <i class="fab fa-whatsapp"></i> Buy Now
-                    </a>
-                </div>
-            </div>
-
-            <!-- Book 10 -->
-            <div class="book-card glass-panel">
-                <div class="image-container">
-                    <img src="https://placehold.co/400x550/003323/D4AF37?text=Tafsir+Ibn+Kathir" alt="Tafsir Ibn Kathir"
-                        class="book-image">
-                </div>
-                <div class="book-details">
-                    <div>
-                        <h3 class="book-title">Tafsir Ibn Kathir (Abridged)</h3>
-                        <div class="book-price">₹3500</div>
-                    </div>
-                    <a href="https://wa.me/919544193271?text=I%20want%20Tafsir%20Ibn%20Kathir" target="_blank"
-                        class="whatsapp-btn">
-                        <i class="fab fa-whatsapp"></i> Buy Now
-                    </a>
-                </div>
-            </div>
-
+            </article>
         </div>
     </main>
 
+    <!-- How to Order -->
+    <section class="order-guide">
+        <div class="container">
+            <h2 class="section-title" style="color: var(--secondary); border-bottom-color: var(--highlight);">How to
+                Order</h2>
+            <div class="steps-grid">
+                <div class="step-item">
+                    <span class="step-number">1</span>
+                    <p class="step-text">Browse our collection and select the books you wish to purchase.</p>
+                </div>
+                <div class="step-item">
+                    <span class="step-number">2</span>
+                    <p class="step-text">Click the "Order on WhatsApp" button to send us a direct message.</p>
+                </div>
+                <div class="step-item">
+                    <span class="step-number">3</span>
+                    <p class="step-text">Confirm your details with our team and we will ship your books.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <footer>
         <div class="container">
-            <span class="footer-logo">Islamic Book Store</span>
-            <div class="social-links">
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-                <a href="#"><i class="fab fa-whatsapp"></i></a>
-            </div>
-            <p class="copyright">© 2025 Islamic Book Store. All rights reserved.</p>
-            <p class="copyright" style="font-size: 0.8rem; margin-top: 5px;">Designed for the Ummah</p>
+            <h3>Izhar Publication</h3>
+            <p class="footer-text">Serving the Ummah with knowledge since 2025.</p>
+            <p class="footer-text" style="font-size: 0.8rem; opacity: 0.7;">© 2025 Izhar Publication. All rights
+                reserved.</p>
         </div>
     </footer>
 

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Izhar Publication - Authentic Islamic Knowledge.">
+    <title>About Us | Izhar Publication</title>
+    <style>
+        /* 
+         * Izhar Publication - Professional Static Design
+         * Color Palette:
+         * Dark Green: #0F4C3A
+         * White: #FFFFFF
+         * Light Grey: #F5F5F5
+         * Soft Gold: #C5A059
+         */
+
+        :root {
+            --primary: #0F4C3A;
+            --secondary: #FFFFFF;
+            --bg-color: #F5F5F5;
+            --highlight: #C5A059;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Reset & Base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--secondary);
+            box-shadow: var(--shadow);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--highlight);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: color 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--highlight);
+        }
+
+        /* Content */
+        .about-section {
+            padding: 60px 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-card {
+            background-color: var(--secondary);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .intro {
+            font-size: 1.2rem;
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .content p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .arabic-greeting {
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 40px 0;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-text {
+            color: #ccc;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Izhar Publication</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container about-section">
+        <article class="about-card">
+            <div class="arabic-greeting">As-Salaamu Alaikum Wa Rahmatullah</div>
+
+            <h1>Our Mission</h1>
+            <p class="intro">More Than Words. A Connection to the Divine.</p>
+
+            <div class="content">
+                <p>
+                    Welcome to <span class="highlight">Izhar Publication</span>. We are not just a marketplace; we are a
+                    humble garden in the vast digital desert, watered by the ink of scholars and the wisdom of the ages.
+                </p>
+
+                <p>
+                    In a world that spins faster every day, where noise drowns out the silence of the soul, we strive to
+                    be a sanctuary. Every book we curate is a ray of Light (Noor). From the timeless words of the Holy
+                    Quran to the gentle reminders of the beloved Prophet (SAW), our collection is designed to melt
+                    hearts and illuminate minds.
+                </p>
+
+                <p>
+                    We believe that knowledge is the bridge between the created and the Creator. When you hold one of
+                    these books, you are not just holding paper and ink; you are holding a key to tranquility, a map to
+                    Jannah, and a companion for the lonely nights.
+                </p>
+
+                <p>
+                    This store is our <span class="highlight">Sadaqah Jariyah</span>, and by reading, learning, and
+                    sharing, you become part of this beautiful chain of goodness. May every word you read bring you
+                    closer to Allah (SWT) and bring peace to your heart.
+                </p>
+
+                <div style="text-align: center; margin-top: 40px; font-weight: bold; color: var(--highlight);">
+                    Jazakumullahu Khairan
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <h3>Izhar Publication</h3>
+            <p class="footer-text">© 2025 Izhar Publication. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
