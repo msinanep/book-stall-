@@ -4,169 +4,373 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="About Izhar Publication - Authentic Islamic Knowledge.">
     <title>About Us | Izhar Publication</title>
+    <meta name="description" content="About Izhar Publication - Authentic Islamic Knowledge.">
     <style>
         /* 
-         * Izhar Publication - Professional Static Design
-         * Color Palette:
-         * Dark Green: #0F4C3A
-         * White: #FFFFFF
-         * Light Grey: #F5F5F5
-         * Soft Gold: #C5A059
+         * Izhar Publication - Futuristic Professional Theme
+         * 2025 Standardized Design System
          */
 
         :root {
+            /* Palette */
             --primary: #0F4C3A;
-            --secondary: #FFFFFF;
-            --bg-color: #F5F5F5;
-            --highlight: #C5A059;
-            --text-dark: #333333;
-            --text-light: #666666;
-            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --primary-dark: #0A3629;
+            --accent: #C5A059;
+            --accent-glow: #E6C685;
+            --bg-body: #F9F9F9;
+            --bg-card: #FFFFFF;
+            --text-main: #2C3E50;
+            --text-muted: #627D98;
+            --border-light: #E1E8ED;
+
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.12);
+
+            /* Animations */
+            --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
         }
 
-        /* Reset & Base */
+        /* ------------------------------------------------------------------
+         * RESET & BASE
+         * ------------------------------------------------------------------ */
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-dark);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
             line-height: 1.6;
-            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
             display: flex;
             flex-direction: column;
+            min-height: 100vh;
+            opacity: 0;
+            animation: pageFadeIn 0.8s var(--ease-out) forwards;
+        }
+
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         a {
             text-decoration: none;
             color: inherit;
+            transition: all 0.3s ease;
         }
 
         ul {
             list-style: none;
         }
 
-        /* Container */
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
         }
 
-        /* Header */
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        /* ------------------------------------------------------------------
+         * HEADER (Standardized)
+         * ------------------------------------------------------------------ */
         header {
-            background-color: var(--secondary);
-            box-shadow: var(--shadow);
-            padding: 20px 0;
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
         }
 
         .header-inner {
+            height: 90px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-bottom: 2px solid var(--highlight);
+        .brand {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .tagline {
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        /* Navigation */
         nav ul {
             display: flex;
-            gap: 30px;
+            gap: 40px;
+            align-items: center;
         }
 
         nav a {
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 600;
-            color: var(--text-dark);
-            transition: color 0.2s;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
         }
 
-        nav a:hover,
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s var(--ease-out);
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
         nav a.active {
             color: var(--primary);
-            border-bottom: 2px solid var(--highlight);
         }
 
-        /* Content */
+        nav a.active::after {
+            width: 100%;
+        }
+
+        /* ------------------------------------------------------------------
+         * CONTENT STYLES (About Specific)
+         * ------------------------------------------------------------------ */
         .about-section {
-            padding: 60px 0;
-            max-width: 800px;
+            padding: 80px 0;
+            max-width: 900px;
             margin: 0 auto;
         }
 
         .about-card {
-            background-color: var(--secondary);
-            padding: 40px;
-            border-radius: 8px;
-            box-shadow: var(--shadow);
+            background-color: var(--bg-card);
+            padding: 50px 60px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
+            text-align: center;
+        }
+
+        .arabic-greeting {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-family: serif;
+            /* Better for Arabic transliteration */
         }
 
         h1 {
-            color: var(--primary);
-            font-size: 2.5rem;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-main);
             margin-bottom: 20px;
-            text-align: center;
+            line-height: 1.2;
         }
 
         .intro {
-            font-size: 1.2rem;
-            text-align: center;
-            color: var(--text-light);
-            margin-bottom: 40px;
+            font-size: 1.4rem;
+            color: var(--accent);
             font-style: italic;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .content {
+            text-align: left;
         }
 
         .content p {
-            margin-bottom: 20px;
-            font-size: 1.1rem;
+            font-size: 1.15rem;
+            color: var(--text-main);
+            margin-bottom: 24px;
+            line-height: 1.7;
         }
 
         .highlight {
             color: var(--primary);
-            font-weight: bold;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
         }
 
-        .arabic-greeting {
+        .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            background-color: rgba(197, 160, 89, 0.15);
+            z-index: -1;
+        }
+
+        .closing {
             text-align: center;
-            font-size: 1.5rem;
+            margin-top: 50px;
+            font-size: 1.3rem;
+            font-weight: 800;
             color: var(--primary);
-            margin-bottom: 30px;
         }
 
-        /* Footer */
+        /* ------------------------------------------------------------------
+         * FOOTER (Standardized)
+         * ------------------------------------------------------------------ */
         footer {
-            background-color: var(--primary);
-            color: var(--secondary);
-            padding: 40px 0;
-            text-align: center;
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 80px 0 40px;
             margin-top: auto;
+            position: relative;
         }
 
-        .footer-text {
-            color: #ccc;
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--bg-card);
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            text-align: right;
+        }
+
+        .footer-links h3 {
+            font-size: 1.1rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-right: 5px;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
             font-size: 0.9rem;
-            margin-top: 10px;
         }
 
+        /* ------------------------------------------------------------------
+         * RESPONSIVE
+         * ------------------------------------------------------------------ */
         @media (max-width: 768px) {
             .header-inner {
                 flex-direction: column;
+                height: auto;
+                padding: 15px 0;
                 gap: 15px;
+            }
+
+            .brand {
+                align-items: center;
+            }
+
+            .tagline {
+                text-align: center;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .footer-links {
+                text-align: center;
+            }
+
+            .about-card {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
             }
         }
     </style>
@@ -176,7 +380,10 @@
 
     <header>
         <div class="container header-inner">
-            <a href="index.html" class="logo">Izhar Publication</a>
+            <div class="brand">
+                <a href="index.html" class="logo">Izhar Publication</a>
+                <span class="tagline">Authentic Books for Every Muslim Home</span>
+            </div>
             <nav>
                 <ul>
                     <li><a href="index.html">Home</a></li>
@@ -218,7 +425,7 @@
                     closer to Allah (SWT) and bring peace to your heart.
                 </p>
 
-                <div style="text-align: center; margin-top: 40px; font-weight: bold; color: var(--highlight);">
+                <div class="closing">
                     Jazakumullahu Khairan
                 </div>
             </div>
@@ -227,8 +434,23 @@
 
     <footer>
         <div class="container">
-            <h3>Izhar Publication</h3>
-            <p class="footer-text">© 2025 Izhar Publication. All rights reserved.</p>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>Izhar Publication</h2>
+                    <p>Connecting hearts to the Divine through authentic knowledge. Our mission is to make Islamic
+                        literature accessible to every home in India.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Izhar Publication. All rights reserved.
+            </div>
         </div>
     </footer>
 
