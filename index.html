@@ -514,46 +514,138 @@
          * FOOTER
          * ------------------------------------------------------------------ */
         footer {
-            background: var(--primary-dark);
+            background: linear-gradient(180deg, #052019 0%, #000000 100%);
             color: white;
-            padding: 80px 0 30px;
+            padding: 100px 0 40px;
             margin-top: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle glow effect at top */
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0.5;
         }
 
         .footer-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1.5fr 1fr 1fr;
             gap: 60px;
-            margin-bottom: 60px;
+            margin-bottom: 80px;
+            align-items: start;
         }
 
         .footer-brand h2 {
-            font-size: 2rem;
-            margin-bottom: 10px;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            background: linear-gradient(45deg, #fff, #a0c0b5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .footer-brand p {
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(255, 255, 255, 0.6);
             max-width: 400px;
+            font-size: 1.05rem;
+            line-height: 1.8;
         }
 
-        .footer-links {
-            text-align: right;
+        .footer-col h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 30px;
+            font-weight: 700;
         }
 
         .footer-links ul li {
-            margin-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s var(--ease);
         }
 
         .footer-links a:hover {
+            color: white;
+            transform: translateX(10px);
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .footer-links a::before {
+            content: '›';
             color: var(--accent);
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s var(--ease);
+        }
+
+        .footer-links a:hover::before {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Newsletter Style Input */
+        .newsletter-form {
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .newsletter-input {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.1);
         }
 
         .copyright {
             text-align: center;
-            padding-top: 30px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: rgba(255, 255, 255, 0.5);
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-text {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
 
@@ -711,6 +803,7 @@
             <nav>
                 <ul>
                     <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="collection.html">Collection</a></li>
                     <li><a href="about.html">About Us</a></li>
                 </ul>
             </nav>
@@ -755,11 +848,11 @@
             </div>
         </section>
 
-        <!-- Collection -->
+        <!-- Featured Collection -->
         <section class="section-padding" style="background-color: white;">
             <div class="container">
                 <div class="section-header">
-                    <h2>Our Collection</h2>
+                    <h2>Featured Books</h2>
                     <div class="divider"></div>
                 </div>
 
@@ -843,85 +936,12 @@
                             </div>
                         </div>
                     </article>
+                </div>
 
-                    <!-- Book 5 -->
-                    <article class="book-card">
-                        <div class="card-img-wrapper">
-                            <img src="https://placehold.co/400x560/0F4C3A/FFFFFF?text=The+Sealed+Nectar"
-                                alt="The Sealed Nectar">
-                        </div>
-                        <div class="card-content">
-                            <div>
-                                <h3 class="book-title">The Sealed Nectar</h3>
-                                <p class="book-desc">Award-winning biography of Prophet Muhammad (SAW). Inspiring
-                                    account of the life of the final Messenger.</p>
-                            </div>
-                            <div class="book-meta">
-                                <span class="book-price">₹550</span>
-                                <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20The%20Sealed%20Nectar"
-                                    target="_blank" class="btn-whatsapp">Order on WhatsApp</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Book 6 -->
-                    <article class="book-card">
-                        <div class="card-img-wrapper">
-                            <img src="https://placehold.co/400x560/0F4C3A/FFFFFF?text=Stories+of+Prophets"
-                                alt="Stories of the Prophets">
-                        </div>
-                        <div class="card-content">
-                            <div>
-                                <h3 class="book-title">Stories of the Prophets</h3>
-                                <p class="book-desc">Rich, inspiring narratives of the Prophets (AS) and their struggles
-                                    to spread the message of Tawheed.</p>
-                            </div>
-                            <div class="book-meta">
-                                <span class="book-price">₹480</span>
-                                <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20Stories%20of%20the%20Prophets"
-                                    target="_blank" class="btn-whatsapp">Order on WhatsApp</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Book 7 -->
-                    <article class="book-card">
-                        <div class="card-img-wrapper">
-                            <img src="https://placehold.co/400x560/0F4C3A/FFFFFF?text=Lost+Islamic+History"
-                                alt="Lost Islamic History">
-                        </div>
-                        <div class="card-content">
-                            <div>
-                                <h3 class="book-title">Lost Islamic History</h3>
-                                <p class="book-desc">Reclaim your heritage with this engaging narrative of Muslim
-                                    civilization's immense contributions.</p>
-                            </div>
-                            <div class="book-meta">
-                                <span class="book-price">₹600</span>
-                                <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20Lost%20Islamic%20History"
-                                    target="_blank" class="btn-whatsapp">Order on WhatsApp</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Book 8 -->
-                    <article class="book-card">
-                        <div class="card-img-wrapper">
-                            <img src="https://placehold.co/400x560/0F4C3A/FFFFFF?text=Dont+Be+Sad" alt="Don't Be Sad">
-                        </div>
-                        <div class="card-content">
-                            <div>
-                                <h3 class="book-title">Don't Be Sad</h3>
-                                <p class="book-desc">A timeless practical guide to overcoming anxiety and sorrow through
-                                    Islamic teachings.</p>
-                            </div>
-                            <div class="book-meta">
-                                <span class="book-price">₹750</span>
-                                <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20Dont%20Be%20Sad"
-                                    target="_blank" class="btn-whatsapp">Order on WhatsApp</a>
-                            </div>
-                        </div>
-                    </article>
+                <div style="text-align: center; margin-top: 50px;">
+                    <a href="collection.html"
+                        style="display: inline-block; padding: 16px 32px; background-color: var(--primary); color: white; font-weight: 700; border-radius: 8px; font-size: 1.1rem; box-shadow: var(--shadow-md);">View
+                        Full Collection</a>
                 </div>
             </div>
         </section>
@@ -962,16 +982,29 @@
                     <p>Connecting hearts to the Divine through authentic knowledge. Our mission is to make Islamic
                         literature accessible to every home in India.</p>
                 </div>
-                <div class="footer-links">
+                <div class="footer-col footer-links">
                     <h3>Quick Links</h3>
                     <ul>
                         <li><a href="index.html">Home</a></li>
+                        <li><a href="collection.html">Collection</a></li>
                         <li><a href="about.html">About Us</a></li>
                     </ul>
                 </div>
+                <div class="footer-col">
+                    <h3>Stay Connected</h3>
+                    <p style="color: rgba(255,255,255,0.6); margin-bottom: 20px;">Join our community for updates.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault();">
+                        <input type="email" class="newsletter-input" placeholder="Enter your email...">
+                    </form>
+                </div>
             </div>
             <div class="copyright">
-                &copy; 2025 Izhar Publication. All rights reserved.
+                <span>&copy; 2025 Izhar Publication. All rights reserved.</span>
+                <div class="social-icons">
+                    <span class="social-text">Instagram</span>
+                    <span class="social-text">Facebook</span>
+                    <span class="social-text">Twitter</span>
+                </div>
             </div>
         </div>
     </footer>

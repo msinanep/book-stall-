@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Collection | Izhar Publication</title>
+    <meta name="description"
+        content="Order authentic Islamic books online from Izhar Publication, the trusted Islamic book store in India. Buy Quran, Hadith, and Seerah with easy WhatsApp ordering.">
+    <style>
+        /*  
+         * Izhar Publication - Standardized Design System
+         * Phase 11: Mobile Overlay & Scroll Lock
+         */
+
+        :root {
+            /* Palette */
+            --primary: #0F4C3A;
+            --primary-dark: #0A3629;
+            --accent: #C5A059;
+            --bg-body: #F9F9F9;
+            --bg-card: #FFFFFF;
+            --text-main: #2C3E50;
+            --text-muted: #627D98;
+            --border-light: #E1E8ED;
+
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.12);
+
+            /* Animations */
+            --ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* ------------------------------------------------------------------
+         * RESET & BASE
+         * ------------------------------------------------------------------ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* SCROLL LOCK via :has() */
+        body:has(.nav-toggle-input:checked) {
+            overflow: hidden;
+        }
+
+        /* ------------------------------------------------------------------
+         * MODAL
+         * ------------------------------------------------------------------ */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            transform: scale(0.95);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            gap: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            line-height: 1;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.3s;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            color: var(--primary);
+        }
+
+        .modal-img-wrapper {
+            flex: 0 0 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .modal-img-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .modal-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .modal-price {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .modal-desc {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                flex-direction: column;
+                padding: 20px;
+                gap: 20px;
+            }
+
+            .modal-img-wrapper {
+                flex: none;
+                width: 150px;
+                margin: 0 auto;
+            }
+
+            .modal-title {
+                font-size: 1.5rem;
+                text-align: center;
+            }
+
+            .modal-price {
+                text-align: center;
+                font-size: 1.5rem;
+            }
+        }
+
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        /* ------------------------------------------------------------------
+         * HEADER
+         * ------------------------------------------------------------------ */
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-inner {
+            height: 90px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 1002;
+            /* Above overlay */
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* ------------------------------------------------------------------
+         * NAVIGATION & OVERLAY
+         * ------------------------------------------------------------------ */
+        .nav-toggle-input {
+            display: none;
+        }
+
+        .nav-toggle-label {
+            display: none;
+            cursor: pointer;
+            z-index: 1002;
+            /* Above overlay */
+            padding: 10px;
+        }
+
+        .nav-toggle-label span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary);
+            margin-bottom: 5px;
+            border-radius: 2px;
+            transition: all 0.3s var(--ease);
+        }
+
+        .nav-toggle-label span:last-child {
+            margin-bottom: 0;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 40px;
+        }
+
+        nav a {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        nav a.active {
+            color: var(--primary);
+        }
+
+
+        /* ------------------------------------------------------------------
+         * CONTENT STYLES
+         * ------------------------------------------------------------------ */
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .divider {
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 0 auto;
+        }
+
+        /* USP Grid */
+        .usp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .usp-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            border: 1px solid transparent;
+            transition: transform 0.3s ease;
+        }
+
+        .usp-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(197, 160, 89, 0.3);
+        }
+
+        .usp-card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        /* Book Cards - Desktop Default */
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+            gap: 40px;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            height: 300px;
+            /* Fixed height for consistency */
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-img-wrapper {
+            width: 220px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .book-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .book-title {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .book-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .book-meta {
+            margin-top: auto;
+        }
+
+        .book-price {
+            font-size: 1.6rem;
+            color: var(--primary);
+            font-weight: 800;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .btn-whatsapp {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background-color: #25D366;
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebc57;
+            transform: translateY(-2px);
+        }
+
+
+        /* Order Steps */
+        .steps-container {
+            display: flex;
+            gap: 40px;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+        }
+
+        .step-num {
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            background: var(--primary);
+            color: var(--accent);
+            font-size: 1.5rem;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: block;
+        }
+
+
+        /* ------------------------------------------------------------------
+         * FOOTER
+         * ------------------------------------------------------------------ */
+        footer {
+            background: linear-gradient(180deg, #052019 0%, #000000 100%);
+            color: white;
+            padding: 100px 0 40px;
+            margin-top: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle glow effect at top */
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0.5;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 80px;
+            align-items: start;
+        }
+
+        .footer-brand h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            background: linear-gradient(45deg, #fff, #a0c0b5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 400px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .footer-col h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 16px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s var(--ease);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(10px);
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .footer-links a::before {
+            content: '›';
+            color: var(--accent);
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s var(--ease);
+        }
+
+        .footer-links a:hover::before {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Newsletter Style Input */
+        .newsletter-form {
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .newsletter-input {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.1);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-text {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+
+        /* ------------------------------------------------------------------
+         * RESPONSIVE MOBILE (<768px)
+         * ------------------------------------------------------------------ */
+        @media (max-width: 768px) {
+
+            /* Header & Overlay */
+            .header-inner {
+                height: 90px;
+            }
+
+            /* Ensure height is fixed */
+            .tagline {
+                display: none;
+            }
+
+            .nav-toggle-label {
+                display: block;
+            }
+
+            /* Full Screen Overlay */
+            nav {
+                position: fixed;
+                top: 90px;
+                /* Header Height */
+                left: 0;
+                width: 100%;
+                height: calc(100vh - 90px);
+                background-color: white;
+                transform: translateX(100%);
+                /* Hidden */
+                transition: transform 0.4s var(--ease);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                border-top: 1px solid var(--border-light);
+            }
+
+            .nav-toggle-input:checked~nav {
+                transform: translateX(0);
+                /* Show */
+            }
+
+            /* Hamburger Animation */
+            .nav-toggle-input:checked~.nav-toggle-label span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 6px);
+            }
+
+            .nav-toggle-input:checked~.nav-toggle-label span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .nav-toggle-input:checked~.nav-toggle-label span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -6px);
+            }
+
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+
+            nav a {
+                font-size: 1.5rem;
+                /* Large text */
+                padding: 10px;
+            }
+
+            /* Layout Fixes */
+            .container {
+                padding: 0 24px;
+            }
+
+            .section-padding {
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            /* Mobile Book Cards */
+            .book-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .book-card {
+                flex-direction: column;
+                height: auto;
+                margin-bottom: 10px;
+            }
+
+            .card-img-wrapper {
+                width: 100%;
+                height: 250px;
+                /* Fixed Mobile Height */
+            }
+
+            .card-content {
+                padding: 24px;
+            }
+
+            .book-desc {
+                line-height: 1.7;
+                /* Readable */
+                -webkit-line-clamp: 4;
+                /* Show a bit more text */
+            }
+
+            .btn-whatsapp {
+                margin-top: 10px;
+                padding: 16px;
+            }
+
+            /* Footer */
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .footer-links {
+                text-align: center;
+            }
+
+            .steps-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <div class="brand">
+                <a href="index.html" class="logo">Izhar Publication</a>
+                <span class="tagline">Authentic Books for Every Muslim Home</span>
+            </div>
+
+            <!-- Mobile Overlay Toggle -->
+            <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+            <label for="nav-toggle" class="nav-toggle-label">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <!-- Navigation -->
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="collection.html" class="active">Collection</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="section-padding" style="background: var(--bg-body); padding-bottom: 0;">
+            <div class="container">
+                <div class="section-header" style="margin-bottom: 40px;">
+                    <h2>Our Complete Collection</h2>
+                    <div class="divider"></div>
+                    <p style="margin-top: 15px; color: var(--text-muted);">Browse our handpicked selection of authentic
+                        Islamic literature.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Collection -->
+        <section class="section-padding" style="background-color: white;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Collection</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <div class="book-grid">
+                    <!-- Book 1 -->
+                    <article class="book-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://placehold.co/400x560/0F4C3A/FFFFFF?text=The+Holy+Quran"
+                                alt="The Holy Quran">
+                        </div>
+                        <div class="card-content">
+                            <div>
+                                <h3 class="book-title">The Holy Quran</h3>
+                                <p class="book-desc">The complete word of Allah (SWT) in clear, legible Arabic script
+                                    with accurate translation and tafsir options.</p>
+                            </div>
+                            <div class="book-meta">
+                                <span class="book-price">₹1,250</span>
+                                <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20The%20Holy%20Quran"
+                                    target="_blank" class="btn-whatsapp">Order on WhatsApp</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Book 2 -->
+                    <article class="book-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://placehold.co/400x560/0F4C3A/FFFFFF?text=Sahih+Al-Bukhari"
+                                alt="Sahih Al-Bukhari">
+                        </div>
+                        <div class="card-content">
+                            <div>
+                                <h3 class="book-title">Sahih Al-Bukhari</h3>
+                                <p class="book-desc">The most authentic collection of Hadith. Captures the Sunnah of the
+                                    Prophet (SAW) with accepted narrations.</p>
+                            </div>
+                            <div class="book-meta">
+                                <span class="book-price">₹4,500</span>
+                                <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20Sahih%20Al-Bukhari"
+                                    target="_blank" class="btn-whatsapp">Order on WhatsApp</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Book 3 -->
+                    <article class="book-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://placehold.co/400x560/0F4C3A/FFFFFF?text=Riyad+As-Salihin"
+                                alt="Riyad As-Salihin">
+                        </div>
+                        <div class="card-content">
+                            <div>
+                                <h3 class="book-title">Riyad As-Salihin</h3>
+                                <p class="book-desc">A classic compilation of verses and hadith covering ethics,
+                                    manners, and worship. Perfect for daily life.</p>
+                            </div>
+                            <div class="book-meta">
+                                <span class="book-price">₹850</span>
+                                <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20Riyad%20As-Salihin"
+                                    target="_blank" class="btn-whatsapp">Order on WhatsApp</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Book 4 -->
+                    <article class="book-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://placehold.co/400x560/0F4C3A/FFFFFF?text=Fortress+of+Muslim"
+                                alt="Fortress of the Muslim">
+                        </div>
+                        <div class="card-content">
+                            <div>
+                                <h3 class="book-title">Fortress of the Muslim</h3>
+                                <p class="book-desc">Pocket-sized bestseller containing essential daily Duas and Adhkar
+                                    from the Quran and Sunnah.</p>
+                            </div>
+                            <div class="book-meta">
+                                <span class="book-price">₹150</span>
+                                <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20Fortress%20of%20the%20Muslim"
+                                    target="_blank" class="btn-whatsapp">Order on WhatsApp</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Book 5 -->
+                    <article class="book-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://placehold.co/400x560/0F4C3A/FFFFFF?text=The+Sealed+Nectar"
+                                alt="The Sealed Nectar">
+                        </div>
+                        <div class="card-content">
+                            <div>
+                                <h3 class="book-title">The Sealed Nectar</h3>
+                                <p class="book-desc">Award-winning biography of Prophet Muhammad (SAW). Inspiring
+                                    account of the life of the final Messenger.</p>
+                            </div>
+                            <div class="book-meta">
+                                <span class="book-price">₹550</span>
+                                <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20The%20Sealed%20Nectar"
+                                    target="_blank" class="btn-whatsapp">Order on WhatsApp</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Book 6 -->
+                    <article class="book-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://placehold.co/400x560/0F4C3A/FFFFFF?text=Stories+of+Prophets"
+                                alt="Stories of the Prophets">
+                        </div>
+                        <div class="card-content">
+                            <div>
+                                <h3 class="book-title">Stories of the Prophets</h3>
+                                <p class="book-desc">Rich, inspiring narratives of the Prophets (AS) and their struggles
+                                    to spread the message of Tawheed.</p>
+                            </div>
+                            <div class="book-meta">
+                                <span class="book-price">₹480</span>
+                                <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20Stories%20of%20the%20Prophets"
+                                    target="_blank" class="btn-whatsapp">Order on WhatsApp</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Book 7 -->
+                    <article class="book-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://placehold.co/400x560/0F4C3A/FFFFFF?text=Lost+Islamic+History"
+                                alt="Lost Islamic History">
+                        </div>
+                        <div class="card-content">
+                            <div>
+                                <h3 class="book-title">Lost Islamic History</h3>
+                                <p class="book-desc">Reclaim your heritage with this engaging narrative of Muslim
+                                    civilization's immense contributions.</p>
+                            </div>
+                            <div class="book-meta">
+                                <span class="book-price">₹600</span>
+                                <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20Lost%20Islamic%20History"
+                                    target="_blank" class="btn-whatsapp">Order on WhatsApp</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Book 8 -->
+                    <article class="book-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://placehold.co/400x560/0F4C3A/FFFFFF?text=Dont+Be+Sad" alt="Don't Be Sad">
+                        </div>
+                        <div class="card-content">
+                            <div>
+                                <h3 class="book-title">Don't Be Sad</h3>
+                                <p class="book-desc">A timeless practical guide to overcoming anxiety and sorrow through
+                                    Islamic teachings.</p>
+                            </div>
+                            <div class="book-meta">
+                                <span class="book-price">₹750</span>
+                                <a href="https://wa.me/919544193271?text=I%20want%20to%20order:%20Dont%20Be%20Sad"
+                                    target="_blank" class="btn-whatsapp">Order on WhatsApp</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Order -->
+        <section class="section-padding order-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>How to Order</h2>
+                    <div class="divider"></div>
+                </div>
+                <div class="steps-container">
+                    <div class="step">
+                        <span class="step-num">1</span>
+                        <h3>Select Book</h3>
+                        <p>Browse collection</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">2</span>
+                        <h3>Click Order</h3>
+                        <p>Tap WhatsApp button</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">3</span>
+                        <h3>Confirm</h3>
+                        <p>Send message</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>Izhar Publication</h2>
+                    <p>Connecting hearts to the Divine through authentic knowledge. Our mission is to make Islamic
+                        literature accessible to every home in India.</p>
+                </div>
+                <div class="footer-col footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="collection.html">Collection</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Stay Connected</h3>
+                    <p style="color: rgba(255,255,255,0.6); margin-bottom: 20px;">Join our community for updates.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault();">
+                        <input type="email" class="newsletter-input" placeholder="Enter your email...">
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <span>&copy; 2025 Izhar Publication. All rights reserved.</span>
+                <div class="social-icons">
+                    <span class="social-text">Instagram</span>
+                    <span class="social-text">Facebook</span>
+                    <span class="social-text">Twitter</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Book Details Modal -->
+    <div id="book-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close modal">&times;</button>
+            <div class="modal-img-wrapper">
+                <img id="modal-img" src="" alt="Book Cover">
+            </div>
+            <div class="modal-details">
+                <h2 id="modal-title" class="modal-title">Book Title</h2>
+                <div id="modal-price" class="modal-price">₹0</div>
+                <p id="modal-desc" class="modal-desc">Book description goes here.</p>
+                <a id="modal-btn" href="#" target="_blank" class="btn-whatsapp">Order on WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('book-modal');
+            const modalImg = document.getElementById('modal-img');
+            const modalTitle = document.getElementById('modal-title');
+            const modalPrice = document.getElementById('modal-price');
+            const modalDesc = document.getElementById('modal-desc');
+            const modalBtn = document.getElementById('modal-btn');
+            const closeBtn = document.querySelector('.modal-close');
+            const bookCards = document.querySelectorAll('.book-card');
+
+            // Open Modal
+            bookCards.forEach(card => {
+                card.addEventListener('click', (e) => {
+                    // Prevent if clicking on the Order button specifically (optional, 
+                    // but usually better to let the whole card trigger the modal 
+                    // and have a buy button inside, or separate them. 
+                    // Current design has a buy button on the card too. 
+                    // Let's decide: user asked for "click on this div pop up".
+                    // If they click the WhatsApp button on the card, it should probably still go to WhatsApp?
+                    // Or maybe prevent default and open modal? 
+                    // Standard pattern: Button goes to action, Card body goes to details.
+                    if (e.target.closest('.btn-whatsapp')) {
+                        return;
+                    }
+
+                    e.preventDefault(); // Stop link navigation if card was wrapped in A tag (it's not)
+
+                    const img = card.querySelector('.card-img-wrapper img').src;
+                    const title = card.querySelector('.book-title').textContent;
+                    const desc = card.querySelector('.book-desc').textContent;
+                    const price = card.querySelector('.book-price').textContent;
+                    const whatsappLink = card.querySelector('.btn-whatsapp').href;
+
+                    modalImg.src = img;
+                    modalImg.alt = title;
+                    modalTitle.textContent = title;
+                    modalPrice.textContent = price;
+                    modalDesc.textContent = desc;
+                    modalBtn.href = whatsappLink;
+
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+                });
+            });
+
+            // Close Modal Function
+            const closeModal = () => {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            };
+
+            // Close Events
+            closeBtn.addEventListener('click', closeModal);
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
